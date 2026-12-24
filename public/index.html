@@ -1,167 +1,547 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="rw">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
-<meta name="description" content="ANDRE VIDEO STUDIO — a simple mobile video editor for trimming clips, creating photo slideshows, adding titles and music, and exporting videos.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="ANDRE VIDEO STUDIO">
 <title>ANDRE VIDEO STUDIO</title>
 <style>
-:root{color-scheme:dark;--bg:#080d19;--surface:#111a2b;--surface2:#19263c;--line:#293a56;--text:#f4f7ff;--muted:#a8b5ca;--blue:#397cf6;--cyan:#35d0d0;--good:#24a887;--danger:#d65a65;--shadow:0 16px 40px #0005}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#172b4a 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom));}
-button,input,select{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:12px;padding:12px 14px;background:var(--surface2);color:var(--text);font-weight:700;transition:filter .15s,transform .1s}button:active{transform:scale(.985)}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:linear-gradient(120deg,#3277f4,#2361d5)}.success{background:#147b68}.danger{background:#8e3548}.outline{background:transparent;border-color:var(--line)}.tiny{padding:8px 10px;font-size:12px}
-header,main,footer{max-width:920px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 14px;gap:10px}.brand{font-size:clamp(19px,5vw,25px);font-weight:950;letter-spacing:.5px}.brand span{color:var(--cyan)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:2px}.version{font-size:11px;color:#a9c7ff;border:1px solid #38547d;padding:7px 10px;border-radius:99px}
-.hero{padding:17px;border:1px solid #2b4569;border-radius:18px;background:linear-gradient(130deg,#172c4c,#111b2d 75%);box-shadow:var(--shadow)}.hero h1{font-size:23px;margin:0 0 7px}.hero p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
-.card{background:linear-gradient(160deg,#131e31,#101827);border:1px solid var(--line);border-radius:17px;padding:15px;margin:13px 0;box-shadow:0 8px 24px #0002}.card h2{font-size:16px;margin:0 0 13px;display:flex;align-items:center;gap:8px}.num{font-size:11px;background:#263b5c;color:#bcd4ff;border-radius:7px;padding:4px 7px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}.field input[type=text],.field input[type=number],.field select{width:100%;min-height:43px;background:#0a1322;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}.field input[type=file]{width:100%;font-size:12px;color:var(--muted);padding:8px 0}.field input[type=range]{width:100%;accent-color:var(--cyan)}.hint{font-size:11px;color:var(--muted);line-height:1.55;margin:9px 0 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:100px}
-.preview-wrap{position:relative;background:#03060b;border:1px solid #26334a;border-radius:14px;overflow:hidden;display:flex;justify-content:center;align-items:center;min-height:210px}.preview-wrap canvas{display:block;width:100%;max-height:520px;object-fit:contain}.preview-empty{position:absolute;text-align:center;color:#8ea2bf;font-size:13px;padding:20px;pointer-events:none}.preview-empty strong{display:block;color:var(--cyan);font-size:20px;margin-bottom:7px}
-.status{min-height:18px;color:var(--muted);font-size:12px;line-height:1.5;margin-top:9px}.pill{display:inline-block;background:#102e34;color:#70e5d6;border:1px solid #235a5a;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:800}
-.tool-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.tool-tabs button{font-size:11px;padding:11px 3px}.tool-tabs button.active{background:var(--blue)}
-.panel{display:none}.panel.active{display:block}
-.file-list{font-size:11px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
-.timeline-line{height:7px;border-radius:9px;background:#263a57;position:relative;margin:12px 0}.timeline-line span{position:absolute;inset:0 auto 0 0;width:0;background:var(--cyan);border-radius:9px}
-.progress{height:8px;background:#26344c;border-radius:99px;overflow:hidden;margin-top:10px}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
-footer{text-align:center;color:#8494ad;font-size:11px;padding:16px 4px}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:18px}.modal>div{max-width:480px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}.modal h2{margin-top:0}.modal p{font-size:13px;color:var(--muted);line-height:1.6}
-@media(min-width:700px){body{padding-left:24px;padding-right:24px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;align-items:start}.layout .card{margin:0 0 13px}.preview-wrap{min-height:350px}}
+:root{color-scheme:dark;--bg:#080d19;--card:#111a2b;--blue:#397cf6;--cyan:#35d0d0;--text:#f4f7ff;--muted:#a8b5ca}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header,main,footer{max-width:900px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 0}
+.brand{font-size:22px;font-weight:900}
+.brand span{color:var(--cyan)}
+.tag,.hint,.status,footer{font-size:12px;color:var(--muted)}
+.version{font-size:11px;border:1px solid #38547d;padding:7px;border-radius:20px}
+.hero,.card{background:linear-gradient(140deg,#172b49,#111827);border:1px solid #293a56;border-radius:16px;padding:15px;margin:13px 0}
+.hero h1{font-size:23px;margin:0 0 8px}
+.hero p,.hint{line-height:1.5;color:var(--muted)}
+.card h2{font-size:16px;margin:0 0 13px}
+.num{color:var(--cyan);margin-right:8px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select,button{font:inherit}
+input[type=file]{width:100%;font-size:12px}
+input[type=text],input[type=number],select{width:100%;padding:11px;background:#0a1322;color:white;border:1px solid #293a56;border-radius:9px}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+button{border:0;border-radius:10px;padding:12px;background:#19263c;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4}
+.primary{background:linear-gradient(120deg,#3277f4,#2361d5)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{flex:1;min-width:90px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preview{background:#03060b;border-radius:12px;overflow:hidden;display:flex;justify-content:center}
+canvas{width:100%;max-height:520px;object-fit:contain}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:12px;padding:10px 3px}
+.tabs button.active{background:var(--blue)}
+.panel{display:none}
+.panel.active{display:block}
+.status{min-height:18px;margin-top:9px;line-height:1.5}
+.progress{height:8px;background:#26344c;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+a{display:none;color:var(--cyan);font-weight:bold;margin-top:12px}
+footer{text-align:center;padding:15px}
+@media(min-width:760px){.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">ANDRE <span>VIDEO STUDIO</span></div><div class="tag">CREATE • EDIT • SHARE</div></div><div class="version">MOBILE EDITOR 1.0</div></header>
+<header>
+<div>
+<div class="brand">ANDRE <span>VIDEO STUDIO</span></div>
+<div class="tag">KORA • TUNGANYA • SANGIZA</div>
+</div>
+<div class="version">VERISIYO 1.3</div>
+</header>
+
 <main>
-<section class="hero"><h1>Your videos. Your story.</h1><p>Trim clips, create photo slideshows, add titles and background music, then export a video for your favourite platforms.</p></section>
+<section class="hero">
+<h1>Amashusho yawe, inkuru yawe.</h1>
+<p>Kata video, kora amashusho akurikirana y'amafoto, shyiraho amagambo n'umuziki, hanyuma ubike ibyo wakoze.</p>
+</section>
+
 <div class="layout">
 <div>
 <section class="card">
-<h2><span class="num">01</span> Add your media</h2>
-<div class="field"><label for="videoFile">Choose one video clip</label><input id="videoFile" type="file" accept="video/*"></div>
-<div class="field"><label for="photoFiles">Or choose photos for a slideshow</label><input id="photoFiles" type="file" accept="image/*" multiple></div>
-<div class="file-list" id="mediaInfo">No media selected yet.</div>
-<p class="hint">Your selected files are processed on this device. Large videos may take longer and need free storage space.</p>
+<h2><span class="num">01</span>Ongeramo amashusho cyangwa amafoto</h2>
+<label for="videoFile">Hitamo video imwe</label>
+<input id="videoFile" type="file" accept="video/*">
+<label for="photoFiles">Cyangwa hitamo amafoto menshi</label>
+<input id="photoFiles" type="file" accept="image/*" multiple>
+<div id="mediaInfo" class="status">Nta dosiye urahitamo.</div>
+<p class="hint">Dosiye zawe zitunganyirizwa muri telefoni yawe.</p>
 </section>
+
 <section class="card">
-<h2><span class="num">02</span> Preview</h2>
-<div class="preview-wrap"><canvas id="canvas" width="720" height="1280"></canvas><div class="preview-empty" id="empty"><strong>ANDRE STUDIO</strong>Select a video or photos to begin</div></div>
-<div class="row" style="margin-top:11px"><button id="play" class="primary" disabled>▶ Play</button><button id="pause" disabled>Ⅱ Pause</button><button id="restart" disabled>↺ Start</button></div>
-<div class="status" id="previewStatus">Preview is ready when you add media.</div>
-</section>
-<section class="card">
-<h2><span class="num">03</span> Export settings</h2>
-<div class="grid">
-<div class="field"><label for="ratio">Video format</label><select id="ratio"><option value="portrait">9:16 — Shorts / Reels / TikTok</option><option value="landscape">16:9 — YouTube</option><option value="square">1:1 — Square</option></select></div>
-<div class="field"><label for="resolution">Resolution</label><select id="resolution"><option value="720">720p — Recommended</option><option value="480">480p — Smaller file</option></select></div>
+<h2><span class="num">02</span>Reba uko video imeze</h2>
+<div class="preview">
+<canvas id="canvas" width="405" height="720"></canvas>
 </div>
-<div class="field"><label for="fps">Frame rate</label><select id="fps"><option value="30">30 FPS</option><option value="24">24 FPS</option></select></div>
-<p class="hint">Export format: WebM, depending on browser support. MP4 export is not available in this version.</p>
+<div class="row">
+<button id="play" class="primary" disabled>▶ Kina</button>
+<button id="pause" disabled>Ⅱ Hagarika</button>
+<button id="restart" disabled>↺ Tangira bushya</button>
+</div>
+<div id="previewStatus" class="status">Banza uhitemo video cyangwa amafoto.</div>
 </section>
+
+<section class="card">
+<h2><span class="num">03</span>Igenamiterere ryo kubika</h2>
+<div class="grid">
+<div>
+<label for="ratio">Imiterere</label>
+<select id="ratio">
+<option value="portrait">9:16 — Shorts</option>
+<option value="landscape">16:9 — YouTube</option>
+<option value="square">1:1 — Kare</option>
+</select>
 </div>
 <div>
+<label for="resolution">Ingano</label>
+<select id="resolution">
+<option value="720">720p</option>
+<option value="480">480p</option>
+</select>
+</div>
+</div>
+<label for="fps">Umubare wa FPS</label>
+<select id="fps">
+<option value="30">30 FPS</option>
+<option value="24">24 FPS</option>
+</select>
+<p class="hint">Iyi verisiyo ibika WebM. MP4 ntiraboneka.</p>
+</section>
+</div>
+
+<div>
 <section class="card">
-<h2><span class="num">04</span> Edit your video</h2>
-<div class="tool-tabs"><button class="active" data-panel="trimPanel">✂ Trim</button><button data-panel="titlePanel">T Title</button><button data-panel="musicPanel">♫ Music</button><button data-panel="photoPanel">▧ Slideshow</button></div>
-<div class="panel active" id="trimPanel">
+<h2><span class="num">04</span>Tunganya video yawe</h2>
+<div class="tabs">
+<button class="active" data-tab="trim">✂ Kata</button>
+<button data-tab="words">T Amagambo</button>
+<button data-tab="sound">♫ Umuziki</button>
+</div>
+
+<div class="panel active" id="trim">
 <div class="grid">
-<div class="field"><label for="trimStart">Start (seconds)</label><input id="trimStart" type="number" min="0" step=".1" value="0"></div>
-<div class="field"><label for="trimEnd">End (seconds)</label><input id="trimEnd" type="number" min="0" step=".1" value="0"></div>
+<div>
+<label for="trimStart">Aho itangirira (amasegonda)</label>
+<input id="trimStart" type="number" min="0" step="0.1" value="0">
 </div>
-<div class="field"><label>Start point</label><input id="startRange" type="range" min="0" max="0" value="0" step=".1" disabled></div>
-<div class="field"><label>End point</label><input id="endRange" type="range" min="0" max="0" value="0" step=".1" disabled></div>
-<p class="hint">Choose the section you want to keep. The original video file is not changed.</p>
+<div>
+<label for="trimEnd">Aho irangirira (amasegonda)</label>
+<input id="trimEnd" type="number" min="0" step="0.1" value="0">
 </div>
-<div class="panel" id="titlePanel">
-<div class="field"><label for="titleText">Text overlay</label><input id="titleText" type="text" maxlength="90" placeholder="Write your title here"></div>
+</div>
+<p class="hint">Hitamo igihe video itangirira n'aho urangiriza.</p>
+</div>
+
+<div class="panel" id="words">
+<label for="titleText">Andika amagambo</label>
+<input id="titleText" type="text" maxlength="90" placeholder="Andika amagambo agaragara kuri video">
 <div class="grid">
-<div class="field"><label for="titleColor">Text colour</label><select id="titleColor"><option value="#ffffff">White</option><option value="#ffe45c">Yellow</option><option value="#42dcff">Cyan</option><option value="#ff6b83">Pink</option></select></div>
-<div class="field"><label for="titlePosition">Position</label><select id="titlePosition"><option value="bottom">Bottom</option><option value="center">Center</option><option value="top">Top</option></select></div>
+<div>
+<label for="titleColor">Ibara</label>
+<select id="titleColor">
+<option value="#ffffff">Umweru</option>
+<option value="#ffe45c">Umuhondo</option>
+<option value="#42dcff">Ubururu</option>
+<option value="#ff6b83">Umutuku</option>
+</select>
 </div>
-<div class="field"><label for="titleSize">Text size</label><input id="titleSize" type="range" min="3" max="9" value="6"></div>
+<div>
+<label for="titlePosition">Aho agaragara</label>
+<select id="titlePosition">
+<option value="bottom">Hasi</option>
+<option value="center">Hagati</option>
+<option value="top">Hejuru</option>
+</select>
 </div>
-<div class="panel" id="musicPanel">
-<div class="field"><label for="musicFile">Add background music (audio file)</label><input id="musicFile" type="file" accept="audio/*"></div>
-<div class="field"><label for="musicVolume">Music volume <span id="musicVolumeLabel">35%</span></label><input id="musicVolume" type="range" min="0" max="100" value="35"></div>
-<div class="row"><button id="musicPlay" class="tiny" disabled>▶ Listen</button><button id="musicStop" class="tiny" disabled>■ Stop</button></div>
-<div class="file-list" id="musicInfo">No music added.</div>
-<p class="hint">Only use music you own or have permission to use, especially for public uploads.</p>
 </div>
-<div class="panel" id="photoPanel">
-<div class="field"><label for="slideSeconds">Seconds per photo</label><select id="slideSeconds"><option value="2">2 seconds</option><option value="3" selected>3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option></select></div>
-<p class="hint">Select multiple photos in the Add your media section. The slideshow uses the selected order.</p>
+<label for="titleSize">Ingano y'amagambo</label>
+<input id="titleSize" type="range" min="3" max="9" value="6">
+</div>
+
+<div class="panel" id="sound">
+<label for="musicFile">Hitamo umuziki</label>
+<input id="musicFile" type="file" accept="audio/*">
+<label for="musicVolume">Ijwi ry'umuziki: <span id="volLabel">35%</span></label>
+<input id="musicVolume" type="range" min="0" max="100" value="35">
+<div id="musicInfo" class="status">Nta muziki urahitamo.</div>
+<p class="hint">Koresha umuziki ufitiye uburenganzira.</p>
 </div>
 </section>
+
 <section class="card">
-<h2><span class="num">05</span> Export your video</h2>
-<button id="export" class="primary" style="width:100%" disabled>⬇ EXPORT VIDEO</button>
+<h2><span class="num">05</span>Bika video yawe</h2>
+<button id="export" class="primary" style="width:100%" disabled>⬇ BIKA VIDEO</button>
 <div class="progress"><div id="progressBar"></div></div>
-<div class="status" id="exportStatus">Add media to enable export.</div>
-<a id="download" href="#" download="andre-video-studio.webm" style="display:none;color:#71dff1;font-weight:800;font-size:13px">Download your finished video</a>
+<div id="exportStatus" class="status">Banza wongeremo dosiye.</div>
+<a id="download" download="andre-video-studio.webm">Kuramo video yarangiye</a>
 </section>
+
 <section class="card">
-<h2>Privacy & help</h2>
-<p class="hint">ANDRE VIDEO STUDIO does not upload your selected media to a server. Editing and export happen in your browser on this device. Files you choose remain under your control. This app does not include an account or analytics in this version.</p>
-<button class="outline tiny" id="helpBtn">How to use the editor</button>
+<h2>Ibanga n'ubufasha</h2>
+<p class="hint">Dosiye zawe ntizoherezwa kuri server. Zitunganyirizwa muri browser ya telefoni yawe. Kubika video bishingira ku bushobozi bwa telefoni.</p>
 </section>
 </div>
 </div>
 </main>
-<footer>ANDRE VIDEO STUDIO · Made for mobile creators</footer>
-<div class="modal" id="helpModal"><div><h2>Quick guide</h2><p>1. Choose a video or select several photos.<br>2. Use Trim to choose a video section, Title to add text, and Music to add an audio file.<br>3. Select the output format and resolution.<br>4. Tap Export and keep this screen open until processing finishes.<br>5. Download the WebM file and check it before sharing.</p><p>Export support depends on your Android browser and available memory. This version exports WebM, not MP4.</p><button class="primary" id="closeHelp" style="width:100%">Got it</button></div></div>
-<video id="sourceVideo" playsinline style="display:none"></video><audio id="musicAudio" style="display:none"></audio>
+
+<footer>ANDRE VIDEO STUDIO · Yagenewe abakora amashusho bakoresheje telefoni</footer>
+
+<video id="sourceVideo" playsinline preload="metadata" style="display:none"></video>
+<audio id="musicAudio" preload="auto" loop style="display:none"></audio>
+
 <script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id), canvas=$('canvas'),g=canvas.getContext('2d'),video=$('sourceVideo'),music=$('musicAudio');
-let videoURL='',musicURL='',images=[],imageURLs=[],mode='',rendering=false,raf=0,audioCtx=null,musicSource=null,musicGain=null;
-const state={};
-function status(id,msg){$(id).textContent=msg}
-function outputSize(){const r=$('ratio').value,q=+$('resolution').value;if(r==='portrait')return [Math.round(q*9/16/2)*2,q];if(r==='square')return [q,q];return [q,Math.round(q*9/16/2)*2]}
-function draw(source,w0,h0){const [w,h]=outputSize();if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}g.fillStyle='#05080e';g.fillRect(0,0,w,h);const scale=Math.min(w/w0,h/h0),dw=w0*scale,dh=h0*scale;g.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);const text=$('titleText').value.trim();if(text){const fs=Math.max(22,Math.round(w*(+$('titleSize').value/100)));g.font=`800 ${fs}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';const y=$('titlePosition').value==='top'?h*.12:$('titlePosition').value==='center'?h*.5:h*.88;g.lineWidth=Math.max(3,fs*.13);g.strokeStyle='#000b';g.strokeText(text,w/2,y,w*.9);g.fillStyle=$('titleColor').value;g.fillText(text,w/2,y,w*.9)}}
-function blank(){const [w,h]=outputSize();canvas.width=w;canvas.height=h;g.fillStyle='#080f1d';g.fillRect(0,0,w,h);g.fillStyle='#35d0d0';g.textAlign='center';g.font='900 32px system-ui';g.fillText('ANDRE VIDEO STUDIO',w/2,h/2-10);g.fillStyle='#a8b5ca';g.font='18px system-ui';g.fillText('Add media to start creating',w/2,h/2+28)}
-function render(){if(mode==='video'&&video.readyState>=2)draw(video,video.videoWidth,video.videoHeight);else if(mode==='photos'&&images.length)draw(images[0],images[0].naturalWidth,images[0].naturalHeight);else blank()}
-function setReady(){ $('empty').style.display='none';$('export').disabled=false;render()}
-function setVideoTrim(){const d=video.duration||0;['startRange','endRange'].forEach(id=>{$(id).max=d;$(id).disabled=false});$('trimStart').value='0';$('trimEnd').value=d.toFixed(1);$('startRange').value='0';$('endRange').value=d;setReady();$('play').disabled=$('pause').disabled=$('restart').disabled=false;status('previewStatus',`Video loaded · ${d.toFixed(1)} seconds.`)}
-$('videoFile').addEventListener('change',()=>{const f=$('videoFile').files[0];if(!f)return;mode='video';images=[];if(videoURL)URL.revokeObjectURL(videoURL);videoURL=URL.createObjectURL(f);video.src=videoURL;video.load();video.onloadedmetadata=()=>{setVideoTrim();$('mediaInfo').textContent=`Video selected: ${f.name} (${(f.size/1048576).toFixed(1)} MB)`};});
-$('photoFiles').addEventListener('change',async()=>{const fs=[...$('photoFiles').files];if(!fs.length)return;mode='photos';video.pause();images=[];imageURLs.forEach(URL.revokeObjectURL);imageURLs=[];status('previewStatus','Loading photos…');try{images=await Promise.all(fs.map(f=>new Promise((resolve,reject)=>{const u=URL.createObjectURL(f),im=new Image();imageURLs.push(u);im.onload=()=>resolve(im);im.onerror=reject;im.src=u})));$('mediaInfo').textContent=`${images.length} photos selected.`;setReady();$('play').disabled=$('pause').disabled=$('restart').disabled=true;status('previewStatus','Photo slideshow ready.');}catch(e){status('previewStatus','Could not load one of the selected photos.')}});
-$('play').onclick=()=>{if(mode!=='video')return;const s=+$('trimStart').value,e=+$('trimEnd').value;if(video.currentTime<s||video.currentTime>=e)video.currentTime=s;video.play().catch(()=>status('previewStatus','Tap Play again to start video.'))};
-$('pause').onclick=()=>video.pause();$('restart').onclick=()=>{video.currentTime=+$('trimStart').value;video.play()};
-video.addEventListener('timeupdate',()=>{if(mode==='video'){const end=+$('trimEnd').value;if(end&&video.currentTime>=end){video.pause();video.currentTime=+$('trimStart').value}render()}});
-video.addEventListener('seeked',render);
-$('startRange').oninput=e=>{$('trimStart').value=e.target.value;video.currentTime=+e.target.value;render()};
-$('endRange').oninput=e=>{$('trimEnd').value=e.target.value;render()};
-$('trimStart').onchange=()=>{$('startRange').value=$('trimStart').value;video.currentTime=+$('trimStart').value;render()};
-$('trimEnd').onchange=()=>{$('endRange').value=$('trimEnd').value;render()};
-['ratio','resolution','titleText','titleColor','titlePosition','titleSize'].forEach(id=>$(id).addEventListener('input',render));
-document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-panel]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel))});
-$('musicFile').onchange=()=>{const f=$('musicFile').files[0];if(!f)return;if(musicURL)URL.revokeObjectURL(musicURL);musicURL=URL.createObjectURL(f);music.src=musicURL;$('musicInfo').textContent=`Music selected: ${f.name}`;$('musicPlay').disabled=$('musicStop').disabled=false};
-$('musicVolume').oninput=()=>{$('musicVolumeLabel').textContent=$('musicVolume').value+'%';if(musicGain)musicGain.gain.value=+$('musicVolume').value/100};
-$('musicPlay').onclick=()=>music.play().catch(()=>status('musicInfo','Could not play this audio file.'));
-$('musicStop').onclick=()=>{music.pause();music.currentTime=0};
-function getAudio(){if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();musicSource=audioCtx.createMediaElementSource(music);musicGain=audioCtx.createGain();musicGain.gain.value=+$('musicVolume').value/100;musicSource.connect(musicGain);musicGain.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
-function wait(ms){return new Promise(r=>setTimeout(r,ms))}
-async function exportVideo(){if(rendering)return;rendering=true;$('export').disabled=true;$('progressBar').style.width='0%';$('download').style.display='none';let rec,stream,audioTracks=[];
-try{
- if(!window.MediaRecorder||!canvas.captureStream)throw new Error('Video export is not supported by this browser. Please try an updated Chrome browser.');
- const fps=+$('fps').value;stream=canvas.captureStream(fps);
- if(music.src){const ac=getAudio();if(ac.state==='suspended')await ac.resume();const dest=ac.createMediaStreamDestination();musicGain.connect(dest);audioTracks=dest.stream.getAudioTracks();audioTracks.forEach(t=>stream.addTrack(t));}
- let opts={};if(MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus'))opts.mimeType='video/webm;codecs=vp9,opus';else if(MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus'))opts.mimeType='video/webm;codecs=vp8,opus';else if(MediaRecorder.isTypeSupported('video/webm'))opts.mimeType='video/webm';
- rec=new MediaRecorder(stream,opts);const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};const stopped=new Promise(resolve=>rec.onstop=resolve);rec.start(500);
- const setProgress=x=>$('progressBar').style.width=Math.min(100,Math.round(x))+'%';
- if(music.src){music.pause();music.currentTime=0;music.volume=1;music.play().catch(()=>{});}
- if(mode==='photos'){
-  const per=+$('slideSeconds').value,total=images.length*per;
-  for(let i=0;i<images.length;i++){draw(images[i],images[i].naturalWidth,images[i].naturalHeight);const start=Date.now();while(Date.now()-start<per*1000){await wait(100);setProgress(((i*per+(Date.now()-start)/1000)/total)*100)}}
- }else if(mode==='video'){
-  const start=Math.max(0,+$('trimStart').value),end=Math.min(video.duration,+$('trimEnd').value||video.duration);if(end<=start)throw new Error('End time must be after start time.');
-  video.pause();video.currentTime=start;await new Promise(resolve=>{if(Math.abs(video.currentTime-start)<.04)resolve();else video.addEventListener('seeked',resolve,{once:true})});
-  if(music.src){music.currentTime=0;await music.play().catch(()=>{})}
-  await video.play();await new Promise((resolve,reject)=>{const tick=()=>{if(video.currentTime>=end||video.ended){video.pause();resolve();return}setProgress((video.currentTime-start)/(end-start)*100);requestAnimationFrame(tick)};tick()});
- }else throw new Error('Please select a video or photos first.');
- if(music.src){music.pause();music.currentTime=0}
- rec.stop();await stopped;const blob=new Blob(chunks,{type:rec.mimeType||'video/webm'});if(!blob.size)throw new Error('The exported file was empty. Try a shorter clip or lower resolution.');
- const url=URL.createObjectURL(blob);$('download').href=url;$('download').style.display='inline-block';$('download').download='andre-video-studio.webm';$('download').click();setProgress(100);status('exportStatus',`Export complete · ${(blob.size/1048576).toFixed(1)} MB · WebM video.`);
-}catch(e){if(rec&&rec.state!=='inactive')rec.stop();status('exportStatus',e.message||'Export failed. Try a shorter video or lower resolution.')}
-finally{if(stream)stream.getTracks().forEach(t=>t.stop());if(music.src){music.pause();music.currentTime=0}rendering=false;$('export').disabled=!mode;}
+(()=>{
+'use strict';
+
+const $=id=>document.getElementById(id);
+const canvas=$('canvas');
+const ctx=canvas.getContext('2d');
+const video=$('sourceVideo');
+const music=$('musicAudio');
+
+let mode='';
+let videoURL='';
+let musicURL='';
+let photos=[];
+let photoURLs=[];
+let playing=false;
+let raf=0;
+let recording=false;
+
+function size(){
+let n=+$('resolution').value;
+let r=$('ratio').value;
+if(r==='portrait')return [Math.round(n*9/16),n];
+if(r==='square')return [n,n];
+return [n,Math.round(n*9/16)];
 }
-$('export').onclick=exportVideo;
-$('helpBtn').onclick=()=>$('helpModal').style.display='flex';$('closeHelp').onclick=()=>$('helpModal').style.display='none';$('helpModal').onclick=e=>{if(e.target.id==='helpModal')$('helpModal').style.display='none'};
+
+function frame(src,iw,ih){
+let [w,h]=size();
+canvas.width=w;
+canvas.height=h;
+ctx.fillStyle='#05080e';
+ctx.fillRect(0,0,w,h);
+
+if(src&&iw&&ih){
+let sc=Math.max(w/iw,h/ih);
+let sw=w/sc;
+let sh=h/sc;
+ctx.drawImage(src,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,h);
+}
+
+let t=$('titleText').value.trim();
+
+if(t){
+let fs=Math.max(22,Math.round(w*(+$('titleSize').value/100)));
+ctx.font=`800 ${fs}px system-ui`;
+ctx.textAlign='center';
+ctx.textBaseline='middle';
+
+let y=$('titlePosition').value==='top'?h*.12:
+$('titlePosition').value==='center'?h*.5:h*.86;
+
+ctx.lineWidth=fs*.13;
+ctx.strokeStyle='#000';
+ctx.fillStyle=$('titleColor').value;
+ctx.strokeText(t,w/2,y,w*.9);
+ctx.fillText(t,w/2,y,w*.9);
+}
+}
+
+function blank(){
+let [w,h]=size();
+canvas.width=w;
+canvas.height=h;
+ctx.fillStyle='#080f1d';
+ctx.fillRect(0,0,w,h);
+ctx.fillStyle='#35d0d0';
+ctx.textAlign='center';
+ctx.font='bold 25px system-ui';
+ctx.fillText('ANDRE VIDEO STUDIO',w/2,h/2);
+}
+
+function preview(){
+if(mode==='video'&&video.readyState>=2){
+frame(video,video.videoWidth,video.videoHeight);
+}else if(mode==='photos'&&photos.length){
+frame(photos[0],photos[0].naturalWidth,photos[0].naturalHeight);
+}else{
 blank();
+}
+}
+
+function ready(){
+$('export').disabled=false;
+preview();
+}
+
+$('videoFile').addEventListener('change',()=>{
+let f=$('videoFile').files[0];
+if(!f)return;
+
+mode='video';
+photos=[];
+photoURLs.forEach(u=>URL.revokeObjectURL(u));
+photoURLs=[];
+$('photoFiles').value='';
+
+if(videoURL)URL.revokeObjectURL(videoURL);
+
+videoURL=URL.createObjectURL(f);
+video.src=videoURL;
+video.load();
+
+video.onloadedmetadata=()=>{
+$('trimStart').value=0;
+$('trimEnd').value=video.duration.toFixed(1);
+$('play').disabled=false;
+$('pause').disabled=false;
+$('restart').disabled=false;
+$('mediaInfo').textContent='Video: '+f.name;
+$('previewStatus').textContent='Video yafunguwe.';
+ready();
+};
+
+video.onerror=()=>{
+$('previewStatus').textContent='Iyi video ntiyafungutse. Gerageza indi.';
+};
+});
+
+$('photoFiles').addEventListener('change',async()=>{
+let fs=[...$('photoFiles').files];
+if(!fs.length)return;
+
+mode='photos';
+$('videoFile').value='';
+video.pause();
+photos=[];
+photoURLs.forEach(u=>URL.revokeObjectURL(u));
+photoURLs=[];
+
+try{
+photos=await Promise.all(fs.map(f=>new Promise((ok,no)=>{
+let u=URL.createObjectURL(f);
+let im=new Image();
+photoURLs.push(u);
+im.onload=()=>ok(im);
+im.onerror=no;
+im.src=u;
+})));
+
+$('mediaInfo').textContent=photos.length+' amafoto wahisemo.';
+$('previewStatus').textContent='Amafoto yiteguye.';
+$('play').disabled=true;
+$('pause').disabled=true;
+$('restart').disabled=true;
+$('trimStart').value=0;
+$('trimEnd').value=0;
+ready();
+
+}catch(e){
+$('previewStatus').textContent='Hari ifoto itafungutse.';
+}
+});
+
+$('play').onclick=()=>{
+if(mode!=='video')return;
+
+let s=Math.max(0,+$('trimStart').value||0);
+let e=Math.min(video.duration,+$('trimEnd').value||video.duration);
+
+if(video.currentTime<s||video.currentTime>=e){
+video.currentTime=s;
+}
+
+video.play().catch(()=>{});
+playing=true;
+drawLoop();
+};
+
+$('pause').onclick=()=>{
+video.pause();
+playing=false;
+cancelAnimationFrame(raf);
+};
+
+$('restart').onclick=()=>{
+video.currentTime=Math.max(0,+$('trimStart').value||0);
+video.play().catch(()=>{});
+playing=true;
+drawLoop();
+};
+
+function drawLoop(){
+if(!playing)return;
+
+preview();
+
+if(video.currentTime>=(+$('trimEnd').value||video.duration)){
+video.pause();
+playing=false;
+video.currentTime=Math.max(0,+$('trimStart').value||0);
+preview();
+return;
+}
+
+raf=requestAnimationFrame(drawLoop);
+}
+
+['titleText','titleColor','titlePosition','titleSize','ratio','resolution'].forEach(id=>{
+$(id).addEventListener('input',preview);
+});
+
+$('musicFile').addEventListener('change',()=>{
+let f=$('musicFile').files[0];
+if(!f)return;
+
+if(musicURL)URL.revokeObjectURL(musicURL);
+
+musicURL=URL.createObjectURL(f);
+music.src=musicURL;
+$('musicInfo').textContent='Umuziki: '+f.name;
+});
+
+$('musicVolume').addEventListener('input',()=>{
+$('volLabel').textContent=$('musicVolume').value+'%';
+music.volume=+$('musicVolume').value/100;
+});
+
+document.querySelectorAll('[data-tab]').forEach(b=>{
+b.onclick=()=>{
+document.querySelectorAll('[data-tab]').forEach(x=>{
+x.classList.toggle('active',x===b);
+});
+
+document.querySelectorAll('.panel').forEach(p=>{
+p.classList.toggle('active',p.id===b.dataset.tab);
+});
+};
+});
+
+$('export').onclick=async()=>{
+if(recording)return;
+
+let stream=null;
+let rec=null;
+let chunks=[];
+
+try{
+if(!canvas.captureStream||!window.MediaRecorder){
+throw Error('Browser yawe ntishyigikira kubika video. Gerageza Chrome igezweho.');
+}
+
+let start=0;
+let end=0;
+
+if(mode==='video'){
+start=Math.max(0,+$('trimStart').value||0);
+end=Math.min(video.duration,+$('trimEnd').value||video.duration);
+
+if(end<=start){
+throw Error('Igihe cyo kurangira kigomba kuba nyuma y’igihe cyo gutangira.');
+}
+}
+
+recording=true;
+$('export').disabled=true;
+$('exportStatus').textContent='Gutegura video...';
+$('progressBar').style.width='0%';
+
+stream=canvas.captureStream(+$('fps').value);
+
+if(musicURL){
+music.currentTime=0;
+music.volume=+$('musicVolume').value/100;
+await music.play().catch(()=>{});
+}
+
+let mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?
+'video/webm;codecs=vp9':'video/webm';
+
+rec=new MediaRecorder(stream,{mimeType:mime});
+
+rec.ondataavailable=e=>{
+if(e.data.size)chunks.push(e.data);
+};
+
+let finished=new Promise(resolve=>{
+rec.onstop=resolve;
+});
+
+rec.start(500);
+
+let duration=mode==='video'?end-start:Math.max(2,photos.length*3);
+let begin=performance.now();
+
+if(mode==='video'){
+video.currentTime=start;
+await video.play();
+}
+
+while((performance.now()-begin)/1000<duration){
+
+let elapsed=(performance.now()-begin)/1000;
+
+if(mode==='video'){
+if(video.ended||video.currentTime>=end)break;
+frame(video,video.videoWidth,video.videoHeight);
+}else{
+let index=Math.min(photos.length-1,Math.floor(elapsed/3));
+let im=photos[index];
+frame(im,im.naturalWidth,im.naturalHeight);
+}
+
+$('progressBar').style.width=Math.min(99,elapsed/duration*100)+'%';
+
+await new Promise(r=>setTimeout(r,33));
+}
+
+video.pause();
+music.pause();
+
+rec.stop();
+await finished;
+
+stream.getTracks().forEach(t=>t.stop());
+
+let blob=new Blob(chunks,{type:'video/webm'});
+
+if(!blob.size){
+throw Error('Video ntiyabashije kubikwa.');
+}
+
+let url=URL.createObjectURL(blob);
+let a=$('download');
+
+a.href=url;
+a.style.display='inline-block';
+
+$('progressBar').style.width='100%';
+$('exportStatus').textContent='Video yarangiye! Kanda kuri Kuramo video yarangiye.';
+
+}catch(e){
+$('exportStatus').textContent=e.message||'Habaye ikibazo mu kubika video.';
+
+if(video)video.pause();
+if(music)music.pause();
+
+if(stream)stream.getTracks().forEach(t=>t.stop());
+
+}finally{
+recording=false;
+$('export').disabled=mode==='';
+}
+};
+
+blank();
+
 })();
 </script>
 </body>
